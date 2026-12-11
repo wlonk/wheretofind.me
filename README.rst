@@ -11,7 +11,7 @@ Server development
 
 You will need:
 
-* Python 3.9 or later (``brew install python@3.9``)
+* Python 3.15 or later (``brew install python@3.15``)
 * PostgreSQL (``brew install postgres`` or Postgres.app_)
 * yarn (``brew install yarn``)
 * virtualenv
@@ -27,12 +27,12 @@ root::
 
    export DJANGO_SECRET_KEY=$(uuidgen)
    export DJANGO_DEBUG=True
-   export SENDGRID_API_KEY=INVALID
+   export POSTMARK_API_KEY=INVALID
 
 Set up your virtualenv with your preferred method. For me, using
 ``virtualenvwrapper`` and ``pyenv``, this looks like::
 
-   $ mkvirtualenv wheretofindme --python=$(pyenv which python3.9)
+   $ mkvirtualenv wheretofindme --python=$(pyenv which python3.15)
    $ setvirtualenvproject
    $ pip install pip-tools
    $ pip-sync requirements/dev.txt requirements/base.txt

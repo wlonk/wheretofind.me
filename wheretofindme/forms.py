@@ -4,6 +4,7 @@ from crispy_forms.layout import Field, Layout, Submit
 from django import forms
 from django.contrib.auth import authenticate
 from django.contrib.auth.forms import AuthenticationForm
+from django.utils.safestring import mark_safe
 from django.utils.translation import gettext_lazy as _
 from django_registration import validators
 from django_registration.forms import RegistrationFormUniqueEmail
@@ -49,7 +50,9 @@ class CustomRegistrationForm(RegistrationFormUniqueEmail):
 
     tos = forms.BooleanField(
         widget=forms.CheckboxInput,
-        label=_("I have read and agree to the <a href='/tos/'>Terms of Service</a>"),
+        label=mark_safe(
+            _("I have read and agree to the <a href='/tos/'>Terms of Service</a>")
+        ),
         error_messages={"required": validators.TOS_REQUIRED},
     )
 
