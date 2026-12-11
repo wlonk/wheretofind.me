@@ -49,7 +49,7 @@ class CustomRegistrationForm(RegistrationFormUniqueEmail):
 
     tos = forms.BooleanField(
         widget=forms.CheckboxInput,
-        label=_(u"I have read and agree to the <a href='/tos/'>Terms of Service</a>"),
+        label=_("I have read and agree to the <a href='/tos/'>Terms of Service</a>"),
         error_messages={"required": validators.TOS_REQUIRED},
     )
 

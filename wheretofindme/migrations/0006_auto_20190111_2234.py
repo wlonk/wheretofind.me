@@ -6,12 +6,12 @@ from django.db import migrations
 class Migration(migrations.Migration):
 
     dependencies = [
-        ('wheretofindme', '0005_follow'),
+        ("wheretofindme", "0005_follow"),
     ]
 
     operations = [
         migrations.AlterModelOptions(
-            name='follow',
-            options={'ordering': ('to_user__username',)},
+            name="follow",
+            options={"ordering": ("to_user__username",)},
         ),
     ]

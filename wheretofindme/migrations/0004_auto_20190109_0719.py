@@ -6,21 +6,24 @@ from django.db import migrations, models
 class Migration(migrations.Migration):
 
     dependencies = [
-        ('wheretofindme', '0003_auto_20190108_2136'),
+        ("wheretofindme", "0003_auto_20190108_2136"),
     ]
 
     operations = [
         migrations.AlterModelOptions(
-            name='internetidentity',
-            options={'ordering': ('seq', 'created_at'), 'verbose_name_plural': 'Internet Identities'},
+            name="internetidentity",
+            options={
+                "ordering": ("seq", "created_at"),
+                "verbose_name_plural": "Internet Identities",
+            },
         ),
         migrations.AddField(
-            model_name='internetidentity',
-            name='seq',
+            model_name="internetidentity",
+            name="seq",
             field=models.IntegerField(null=True),
         ),
         migrations.AlterUniqueTogether(
-            name='internetidentity',
-            unique_together={('user', 'seq')},
+            name="internetidentity",
+            unique_together={("user", "seq")},
         ),
     ]

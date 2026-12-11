@@ -6,22 +6,25 @@ from django.db import migrations, models
 class Migration(migrations.Migration):
 
     dependencies = [
-        ('wheretofindme', '0001_initial'),
+        ("wheretofindme", "0001_initial"),
     ]
 
     operations = [
         migrations.AlterModelOptions(
-            name='internetidentity',
-            options={'ordering': ('created_at',), 'verbose_name_plural': 'Internet Identities'},
+            name="internetidentity",
+            options={
+                "ordering": ("created_at",),
+                "verbose_name_plural": "Internet Identities",
+            },
         ),
         migrations.AlterField(
-            model_name='internetidentity',
-            name='name',
+            model_name="internetidentity",
+            name="name",
             field=models.CharField(blank=True, max_length=100),
         ),
         migrations.AlterField(
-            model_name='internetidentity',
-            name='url',
+            model_name="internetidentity",
+            name="url",
             field=models.URLField(blank=True),
         ),
     ]

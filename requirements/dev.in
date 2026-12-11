@@ -1,3 +1,4 @@
+-r ./base.in
 isort
 black
 flake8

@@ -4,34 +4,32 @@
 #
 #    pip-compile requirements/base.in
 #
-asgiref==3.12.1
+asgiref==3.13.0
     # via django
 beautifulsoup4==4.15.0
     # via mf2py
-certifi==2026.10.19
+certifi==2026.11.20
     # via requests
-cffi==2.1.1
-    # via cryptography
-charset-normalizer==3.5.2
+charset-normalizer==3.5.3
     # via requests
 confusable-homoglyphs==3.3.1
     # via django-registration
 crispy-bootstrap4==2026.2
     # via -r requirements/base.in
-cryptography==50.0.2
-    # via sendgrid
 dj-database-url==3.1.2
     # via -r requirements/base.in
-django==6.0.9
+django==6.0.11
     # via
     #   -r requirements/base.in
     #   crispy-bootstrap4
     #   dj-database-url
+    #   django-anymail
     #   django-crispy-forms
     #   django-js-reverse
     #   django-registration
-    #   django-sendgrid-v5
     #   djangorestframework
+django-anymail==15.3
+    # via -r requirements/base.in
 django-crispy-forms==2.7
     # via
     #   -r requirements/base.in
@@ -40,47 +38,39 @@ django-js-reverse==1.0.0
     # via -r requirements/base.in
 django-registration==5.2.1
     # via -r requirements/base.in
-django-sendgrid-v5==1.3.1
-    # via -r requirements/base.in
 djangorestframework==3.18.3
     # via -r requirements/base.in
 gunicorn==26.2.0
     # via -r requirements/base.in
 html5lib==1.1
     # via mf2py
-idna==3.20
-    # via requests
-markupsafe==3.0.4
-    # via werkzeug
+idna==3.22
+    # via
+    #   django-anymail
+    #   requests
 mf2py==2.0.2
     # via -r requirements/base.in
 psycopg2-binary==2.9.13
     # via -r requirements/base.in
-pycparser==3.11
-    # via cffi
-python-http-client==3.3.7
-    # via
-    #   django-sendgrid-v5
-    #   sendgrid
 pytz==2026.5
     # via -r requirements/base.in
 requests==2.34.2
-    # via mf2py
-sendgrid==6.12.5
-    # via django-sendgrid-v5
+    # via
+    #   django-anymail
+    #   mf2py
 six==1.17.0
     # via html5lib
-soupsieve==3.0.3
+soupsieve==4.1.4
     # via beautifulsoup4
-sqlparse==0.6.0
+sqlparse==0.6.1
     # via django
 typing-extensions==4.16.0
     # via beautifulsoup4
 urllib3==2.8.0
-    # via requests
+    # via
+    #   django-anymail
+    #   requests
 webencodings==0.6.1
     # via html5lib
-werkzeug==3.1.9
-    # via sendgrid
 whitenoise==6.12.0
     # via -r requirements/base.in
