@@ -76,7 +76,7 @@ SECRET_KEY = env("DJANGO_SECRET_KEY")
 
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = env("DJANGO_DEBUG", type_=boolish)
-EMAIL_DEBUG = env("DJANGO_EMAIL_DEBUG", type_=boolish)
+EMAIL_DEBUG = env("DJANGO_EMAIL_DEBUG", type_=boolish, default=False)
 
 ALLOWED_HOSTS = [
     "localhost",
