@@ -6,12 +6,12 @@ from django.db import migrations
 class Migration(migrations.Migration):
 
     dependencies = [
-        ('wheretofindme', '0006_auto_20190111_2234'),
+        ("wheretofindme", "0006_auto_20190111_2234"),
     ]
 
     operations = [
         migrations.AlterUniqueTogether(
-            name='follow',
-            unique_together={('from_user', 'to_user')},
+            name="follow",
+            unique_together={("from_user", "to_user")},
         ),
     ]

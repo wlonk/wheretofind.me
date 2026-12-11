@@ -76,6 +76,7 @@ SECRET_KEY = env("DJANGO_SECRET_KEY")
 
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = env("DJANGO_DEBUG", type_=boolish)
+EMAIL_DEBUG = env("DJANGO_EMAIL_DEBUG", type_=boolish)
 
 ALLOWED_HOSTS = [
     "localhost",
@@ -105,6 +106,7 @@ INSTALLED_APPS = [
     "django.contrib.postgres",
     "django_registration",
     "django_js_reverse",
+    "anymail",
     "rest_framework",
     "crispy_forms",
     "crispy_bootstrap4",
@@ -208,11 +210,13 @@ CRISPY_ALLOWED_TEMPLATE_PACKS = "bootstrap4"
 
 # Email
 DEFAULT_FROM_EMAIL = "no-reply@wheretofind.me"
-if DEBUG:
+if DEBUG and not EMAIL_DEBUG:
     EMAIL_BACKEND = "django.core.mail.backends.console.EmailBackend"
 else:
-    EMAIL_BACKEND = "sendgrid_backend.SendgridBackend"
-    SENDGRID_API_KEY = env("SENDGRID_API_KEY")
+    EMAIL_BACKEND = "anymail.backends.postmark.EmailBackend"
+    ANYMAIL = {
+        "POSTMARK_SERVER_TOKEN": env("POSTMARK_API_KEY"),
+    }
 
 # REST Framework
 REST_FRAMEWORK = {
